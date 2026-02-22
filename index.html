@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rahma Essam Portfolio - Light Blue Mode</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+
+    body {
+      background-color: #f0f8ff; /* Light blue background */
+      color: #03396c; /* Dark blue text */
+      overflow-x: hidden;
+    }
+
+    header {
+      text-align: center;
+      padding: 50px 20px 20px;
+      background-color: #cce6ff; /* Soft blue header */
+    }
+
+    header h1 { font-size: 2.5rem; color: #005b96; margin-bottom: 10px; }
+    header p { font-size: 1.1rem; color: #03396c; }
+
+    /* Slider container */
+    .slider-container {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .slider {
+      display: flex;
+      transition: transform 0.5s ease-in-out;
+    }
+
+    .slide {
+      min-width: 100%;
+      padding: 60px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .slide h2 {
+      font-size: 2rem;
+      color: #005b96;
+      margin-bottom: 20px;
+      border-bottom: 2px solid #99ccff;
+      padding-bottom: 5px;
+    }
+
+    .slide p {
+      font-size: 1.1rem;
+      color: #03396c;
+      line-height: 1.8;
+      max-width: 700px;
+      text-align: center;
+    }
+
+    .nav-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background-color: #005b96; /* Dark blue buttons */
+      border: none;
+      padding: 10px 15px;
+      cursor: pointer;
+      font-size: 1.5rem;
+      border-radius: 5px;
+      color: #f0f8ff; /* light text */
+      z-index: 100;
+      opacity: 0.8;
+      transition: 0.3s;
+    }
+
+    .nav-btn:hover { opacity: 1; }
+
+    .prev { left: 10px; }
+    .next { right: 10px; }
+
+    footer {
+      text-align: center;
+      padding: 30px 20px;
+      color: #03396c;
+      font-size: 0.9rem;
+      background-color: #cce6ff;
+      margin-top: 50px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Rahma Essam Abdelghany</h1>
+    <p>Statistics & Computer Science | Data Science </p>
+  </header>
+
+  <div class="slider-container">
+    <div class="slider" id="slider">
+      <div class="slide">
+        <h2>About Me</h2>
+        <p>
+          I am a Statistics and Computer Science student with a passion for Data Science and analytical problem-solving.  
+          As a trainee in the <strong>Digital Egypt Pioneers Initiative</strong>, I work on data analysis, machine learning, and practical projects.  
+          I enjoy discovering patterns in data and turning them into meaningful insights.  
+          Motivated and detail-oriented, I continuously seek opportunities to learn and contribute through data-driven solutions.
+        </p>
+      </div>
+
+      <div class="slide">
+        <h2>Projects</h2>
+        <p>
+          
+
+        </p>
+      </div>
+
+      <div class="slide">
+        <h2>Skills</h2>
+        <p>
+           •Python         •SQL
+        •Pandas        •Power BI 
+        •NumPy        •Matplotlib
+        •Statistical Analysis
+        •Machine Learning.
+        •Continuously learning new tools and techniques to enhance my data-driven skills.
+        </p>
+      </div>
+    </div>
+
+    <button class="nav-btn prev" onclick="prevSlide()">&#10094;</button>
+    <button class="nav-btn next" onclick="nextSlide()">&#10095;</button>
+  </div>
+
+  <footer>
+    &copy; 2026 Rahma Essam. All Rights Reserved.
+<br>
+  <a href="https://www.linkedin.com/in/rahma-essam" target="_blank">LinkedIn</a> | 
+ <a href="mailto:rahmaa.essam03@gmail.com" target="_blank">Email</a>
+  </footer>
+
+  <script>
+    const slider = document.getElementById('slider');
+    const slides = document.querySelectorAll('.slide');
+    let currentIndex = 0;
+
+    function showSlide(index) {
+      if(index < 0) currentIndex = slides.length - 1;
+      else if(index >= slides.length) currentIndex = 0;
+      else currentIndex = index;
+      slider.style.transform = `translateX(-${currentIndex * 100}%)`;
+    }
+
+    function nextSlide() { showSlide(currentIndex + 1); }
+    function prevSlide() { showSlide(currentIndex - 1); }
+
+    // Swipe support for touch devices
+    let startX = 0;
+    slider.addEventListener('touchstart', e => { startX = e.touches[0].clientX; });
+    slider.addEventListener('touchend', e => {
+      const endX = e.changedTouches[0].clientX;
+      if(startX - endX > 50) nextSlide(); // swipe left
+      else if(endX - startX > 50) prevSlide(); // swipe right
+    });
+
+    // Keyboard arrows
+    document.addEventListener('keydown', e => {
+      if(e.key === 'ArrowRight') nextSlide();
+      else if(e.key === 'ArrowLeft') prevSlide();
+    });
+  </script>
+
+</body>
+</html>
